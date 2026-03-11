@@ -1,0 +1,39 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "command": "bash .claude/hooks/block-destructive.sh",
+        "description": "Block dangerous commands (rm -rf /, force push main, curl|sh, DROP TABLE)"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "command": "bash .claude/hooks/check-file-length.sh \"$CLAUDE_FILE_PATH\"",
+        "description": "Check file stays under 150 lines"
+      },
+      {
+        "matcher": "Edit|Write",
+        "command": "bash .claude/hooks/check-no-any.sh \"$CLAUDE_FILE_PATH\"",
+        "description": "Block 'any' type usage"
+      },
+      {
+        "matcher": "Edit|Write",
+        "command": "bash .claude/hooks/check-console-log.sh \"$CLAUDE_FILE_PATH\"",
+        "description": "Block console.log in production code"
+      },
+      {
+        "matcher": "Edit|Write",
+        "command": "bash .claude/hooks/auto-lint-on-edit.sh \"$CLAUDE_FILE_PATH\"",
+        "description": "Auto-run linter on edited files"
+      }
+    ],
+    "SessionStart": [
+      {
+        "command": "bash .claude/hooks/session-start.sh",
+        "description": "Inject git status, recent commits, current task, and lesson count"
+      }
+    ]
+  }
+}
